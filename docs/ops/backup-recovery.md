@@ -3,8 +3,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 关联 Spec | `FR-AUDIT-006`、`NFR-BACKUP-001`、`AC-AUDIT-002` |
-| 关联设计 | [`DES-BACKUP-RECOVERY-001`](../../specs/001-lims-core/design-backup-recovery.md) |
-| 适用环境 | 本地 Windows 开发机、Supabase 托管演示项目 |
+| 适用环境 | 本地 Windows 开发机、Supabase 托管项目 |
 | 操作人 | 具备项目和数据库管理权限的系统管理员 |
 
 > 本手册只提供受控运维步骤。不要把真实 token、数据库密码、service role key、连接串、真实用户数据或备份文件提交到 Git、聊天记录或论文截图。

@@ -3,14 +3,12 @@
 | 项目 | 内容 |
 | --- | --- |
 | 场景 ID | `DEMO-LIMS-001` |
-| 关联设计 | [`DES-DEMO-SCENARIO-001`](../../specs/001-lims-core/design-demo-scenario.md) |
-| 数据目录 | [`demo-data-catalog.json`](demo-data-catalog.json) |
 | 预计时长 | 12～15 分钟 |
 | 演示数据 | 全部为合成数据，统一使用 `DEMO_` 前缀 |
 
 ## 0. 演示前准备
 
-若仓库根目录 `.env.local` 指向正式 `SchoolWork` 项目，不要直接覆盖它；按 [`isolated-env-setup.md`](isolated-env-setup.md) 使用 `.env.demo.local` 和隔离环境脚本。只有前置检查输出 `PASSED` 后，才可以进入页面级演练。
+若仓库根目录 `.env.local` 指向正式开发项目，不要直接覆盖它；按 [`isolated-env-setup.md`](isolated-env-setup.md) 使用 `.env.demo.local` 和隔离环境脚本。只有前置检查输出 `PASSED` 后，才可以进入页面级演练。
 
 1. 运行 `npm.cmd run demo:preflight`，确认环境状态为 `PASSED`；出现 `BLOCKED` 时不得继续。
 2. 确认应用使用目标 Supabase 项目，先执行一次备份或确认本次为隔离环境。
@@ -67,7 +65,7 @@
 
 ## 7. 结束和清理
 
-答辩环境需要保留数据时，保留 `DEMO_` 前缀并在演示记录中写明隔离项目。需要重置时，先按备份恢复手册备份，再在批准的隔离项目中执行 [`demo-cleanup.sql`](../../scripts/integration/demo-cleanup.sql)，按外键顺序删除演示用户的公开资料、任务、样品、数据、报告、设备、耗材和审计测试记录；账号本体通过 Dashboard Auth Users 或受支持的 Auth API 删除。清理前后可执行只读核验脚本 [`demo-verify.sql`](../../scripts/integration/demo-verify.sql)，并以 `publicDemoRows=0`、`auditDemoRows=0` 和受支持账号清理后的 `authDemoUsers=0` 作为最终证据。
+答辩环境需要保留数据时，保留 `DEMO_` 前缀并在演示记录中写明隔离项目。需要重置时，先按备份恢复手册备份，再在批准的隔离项目中执行 [`demo-cleanup.sql`](../../scripts/demo/demo-cleanup.sql)，按外键顺序删除演示用户的公开资料、任务、样品、数据、报告、设备、耗材和审计测试记录；账号本体通过 Dashboard Auth Users 或受支持的 Auth API 删除。清理前后可执行只读核验脚本 [`demo-verify.sql`](../../scripts/demo/demo-verify.sql)，并以 `publicDemoRows=0`、`auditDemoRows=0` 和受支持账号清理后的 `authDemoUsers=0` 作为最终证据。
 
 ## P0 覆盖清单
 

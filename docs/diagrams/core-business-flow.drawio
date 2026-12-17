@@ -1,0 +1,143 @@
+<mxGraphModel adaptiveColors="auto" dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="760">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <mxCell id="g-support" value="资源与环境支撑域（基础主数据与运行条件）" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=13;fontStyle=1;fillColor=#f0fdf4;strokeColor=#86efac;fontColor=#14532d;" vertex="1" parent="1">
+      <mxGeometry x="40" y="30" width="1200" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="s-per" value="人员与资质&#xa;/personnel" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=1.5;fontColor=#14532d;" vertex="1" parent="1">
+      <mxGeometry x="70" y="75" width="190" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="s-met" value="实验方法版本&#xa;/methods" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=1.5;fontColor=#14532d;" vertex="1" parent="1">
+      <mxGeometry x="305" y="75" width="190" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="s-ins" value="仪器与维护校准&#xa;/instruments" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=1.5;fontColor=#14532d;" vertex="1" parent="1">
+      <mxGeometry x="540" y="75" width="190" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="s-inv" value="试剂耗材与预警&#xa;/inventory" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=1.5;fontColor=#14532d;" vertex="1" parent="1">
+      <mxGeometry x="775" y="75" width="190" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="s-env" value="环境监控与阈值&#xa;/environment" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=1.5;fontColor=#14532d;" vertex="1" parent="1">
+      <mxGeometry x="1010" y="75" width="190" height="55" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="g-main" value="核心实验业务闭环（可追溯主链路）" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=13;fontStyle=1;fillColor=#eff6ff;strokeColor=#93c5fd;fontColor=#1e3a8a;" vertex="1" parent="1">
+      <mxGeometry x="40" y="210" width="1200" height="310" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="m-proj" value="1. 科研项目&#xa;/projects" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=2;fontColor=#1e3a8a;" vertex="1" parent="1">
+      <mxGeometry x="70" y="275" width="220" height="65" as="geometry"/>
+    </mxCell>
+    <mxCell id="m-sample" value="2. 样品登记与流转&#xa;/samples（唯一编号 · 交接节点）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=2;fontColor=#1e3a8a;" vertex="1" parent="1">
+      <mxGeometry x="370" y="275" width="230" height="65" as="geometry"/>
+    </mxCell>
+    <mxCell id="m-task" value="3. 任务创建与分配&#xa;/tasks（项目 · 样品 · 方法版本）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=2;fontColor=#1e3a8a;" vertex="1" parent="1">
+      <mxGeometry x="680" y="275" width="230" height="65" as="geometry"/>
+    </mxCell>
+    <mxCell id="m-data" value="4. 实验数据采集&#xa;/data（手工 / CSV / XLSX / 模拟）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=2;fontColor=#1e3a8a;" vertex="1" parent="1">
+      <mxGeometry x="990" y="275" width="220" height="65" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="m-proc" value="5. 规则处理与异常标记&#xa;原始值不可变 · 运行留痕" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=2;fontColor=#1e3a8a;" vertex="1" parent="1">
+      <mxGeometry x="990" y="420" width="220" height="65" as="geometry"/>
+    </mxCell>
+    <mxCell id="m-rev" value="6. 结果审核&#xa;/reviews" style="rhombus;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;fillColor=#fff7ed;strokeColor=#ea580c;strokeWidth=2;fontColor=#7c2d12;" vertex="1" parent="1">
+      <mxGeometry x="715" y="405" width="160" height="95" as="geometry"/>
+    </mxCell>
+    <mxCell id="m-rep" value="7. 报告与 SHA-256 签名&#xa;/reports（模板 · 发布 · 归档）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=2;fontColor=#1e3a8a;" vertex="1" parent="1">
+      <mxGeometry x="370" y="420" width="230" height="65" as="geometry"/>
+    </mxCell>
+    <mxCell id="m-trace" value="8. 全链路追溯&#xa;/reports/trace/[id]" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=2;fontColor=#1e3a8a;" vertex="1" parent="1">
+      <mxGeometry x="70" y="420" width="220" height="65" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#2563eb;" edge="1" parent="1" source="m-proj" target="m-sample">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#2563eb;" edge="1" parent="1" source="m-sample" target="m-task">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#2563eb;" edge="1" parent="1" source="m-task" target="m-data">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#2563eb;" edge="1" parent="1" source="m-data" target="m-proc">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#2563eb;" edge="1" parent="1" source="m-proc" target="m-rev">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-6" value="通过" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#16a34a;fontSize=11;fontColor=#14532d;" edge="1" parent="1" source="m-rev" target="m-rep">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-7" value="退回 / 需补充" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#ea580c;fontSize=11;fontColor=#9a3412;exitX=0.5;exitY=0;entryX=0.25;entryY=1;" edge="1" parent="1" source="m-rev" target="m-data">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="795" y="380"/>
+          <mxPoint x="1045" y="380"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#2563eb;" edge="1" parent="1" source="m-rep" target="m-trace">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="g-gov" value="全局治理与决策支持" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=13;fontStyle=1;fillColor=#faf5ff;strokeColor=#d8b4fe;fontColor=#581c87;" vertex="1" parent="1">
+      <mxGeometry x="40" y="580" width="1200" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="v-dash" value="数据看板统计&#xa;/dashboard（按权限过滤指标）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffffff;strokeColor=#9333ea;strokeWidth=1.5;fontColor=#581c87;" vertex="1" parent="1">
+      <mxGeometry x="100" y="625" width="290" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="v-audit" value="操作审计日志&#xa;/admin/audit（只追加 · 全流程留痕）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffffff;strokeColor=#9333ea;strokeWidth=1.5;fontColor=#581c87;" vertex="1" parent="1">
+      <mxGeometry x="495" y="625" width="290" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="v-rbac" value="用户与 RBAC 权限设置&#xa;/admin/users · /admin/roles · /admin/settings" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffffff;strokeColor=#9333ea;strokeWidth=1.5;fontColor=#581c87;" vertex="1" parent="1">
+      <mxGeometry x="890" y="625" width="310" height="55" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e-sup-1" value="方法版本" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;strokeColor=#16a34a;fontSize=11;fontColor=#14532d;" edge="1" parent="1" source="s-met" target="m-task">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="400" y="180"/>
+          <mxPoint x="750" y="180"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-sup-2" value="设备与环境" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;strokeColor=#16a34a;fontSize=11;fontColor=#14532d;" edge="1" parent="1" source="s-ins" target="m-data">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="635" y="170"/>
+          <mxPoint x="1100" y="170"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-sup-3" value="耗材领用" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;strokeColor=#16a34a;fontSize=11;fontColor=#14532d;" edge="1" parent="1" source="s-inv" target="m-task">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="870" y="190"/>
+          <mxPoint x="820" y="190"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="e-gov-1" value="聚合指标" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;strokeColor=#9333ea;fontSize=11;fontColor=#581c87;" edge="1" parent="1" source="m-rep" target="v-dash">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="485" y="550"/>
+          <mxPoint x="245" y="550"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-gov-2" value="操作留痕" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;strokeColor=#9333ea;fontSize=11;fontColor=#581c87;" edge="1" parent="1" source="m-rev" target="v-audit">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="795" y="550"/>
+          <mxPoint x="640" y="550"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-gov-3" value="RBAC 与 RLS 控制" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;strokeColor=#9333ea;fontSize=11;fontColor=#581c87;" edge="1" parent="1" source="v-rbac" target="g-main">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

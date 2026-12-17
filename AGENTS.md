@@ -1,23 +1,31 @@
 # AGENTS.md
 
-## Spec 驱动开发规则
+## 项目定位与技术栈
 
-- 开始任何需求、设计或编码工作前，先阅读 `specs/README.md` 和相关核心 Spec。
-- 按 `docs/sdd/README.md` 执行 SDD 流程；涉及调研、任务、审查或发布时读取对应规则和模板。
-- 系统功能需求的唯一事实源是 `specs/001-lims-core/spec.md`。
-- 遵循 `Spec → Plan → Tasks → Implement → Verify` 流程。
-- `docs/prd/` 和 `docs/requirements/` 是阅读视图，不得在其中新增与核心 Spec 重复的功能需求正文。
-- 任何新增或修改功能都必须使用需求 ID，并同步更新 `traceability.md`、`plan.md`、`tasks.md` 及相关测试依据。
-- 并行任务必须声明依赖、文件边界和集成点；同一核心文件或数据契约不得并行修改。
-- 合并和发布前必须完成对抗性审查、质量门禁和 `scripts/sdd/check-consistency.ps1` 检查。
-- 分支、提交、版本、发布和回滚必须遵循 `docs/sdd/versioning.md` 与 `CONTRIBUTING.md`。
-- 发布前额外运行 `npm run check:versioning`，并同步 `CHANGELOG.md`、package version 和 migration 记录。
-- P0/P1 审查问题未关闭或获批准豁免时，不得标记任务完成。
-- 技术栈尚未确定时，不要擅自进入正式编码；先更新实现计划并记录技术决策。
+- 本项目是面向高校科研实验室的 Web 实验室信息管理系统（LIMS，毕业设计项目）。
+- 核心技术栈：Next.js 16（App Router）、React 19、TypeScript、Tailwind CSS v4、ExcelJS、Supabase（Auth / PostgreSQL / RLS / Storage）。
 
-## 信息不足与问题定位规则
+## 核心权威参考
 
-- 当现有知识不足以可靠解决问题，或连续试错仍未解决时，暂停盲目试错，主动收集信息。
-- 优先检查本地配置、日志、依赖、文档和可复现步骤；必要时联网搜索，优先使用官方文档、源码和一手资料。
-- 在掌握足够证据后，先总结现象、可能原因和验证结果，再继续实施修复或下一轮尝试。
-- 涉及密钥、登录态、个人数据或其他敏感信息时，不得回显、提交或外传；只进行必要的最小范围操作。
+开展需求分析、架构调整或功能开发时，优先查阅以下核心文档：
+
+- 系统需求：`docs/requirements.md`
+- 总体架构：`docs/architecture.md`（配套图表位于 `docs/diagrams/`）
+- 数据模型：`docs/data-model.md`
+- 接口契约：`docs/api-contract.md` 与 `docs/openapi.yaml`
+- 工程规范：`docs/engineering-rules.md`
+- 专题扩展：`docs/modules/README.md`
+- 演示与运维：`docs/demo/demo-runbook.md`、`docs/ops/backup-recovery.md`、`docs/ops/initial-admin-bootstrap.md`
+- 标准与规划参考：`docs/references/`
+
+## 工程协作底线
+
+- **数据库演进**：所有表结构、RLS 策略和 RPC 变更必须通过 `supabase/migrations/` 管理，严禁只改线上库而不留迁移脚本。
+- **契约同步**：当新增或修改数据表结构、API 路由或核心业务状态流转时，同步更新 `docs/data-model.md`、`docs/api-contract.md` / `docs/openapi.yaml` 或 `docs/requirements.md`。
+- **架构图规范**：新增或修改架构图/流程图统一使用 draw.io 维护 `.drawio` 源文件与导出 `.png`。
+- **安全与敏感信息**：严禁读取、回显或提交 `.env.local`、`.env.demo.local`、Service Role Key、数据库密码、Access Token 或真实用户敏感数据。
+- **交付验证**：修改代码后提交前，至少在本地跑通 `npm run lint`、`npm run test` 和 `npm run build`；涉及页面权限或主流程变更时补充对应单元测试或 Playwright E2E 测试。
+
+## 问题定位与排障原则
+
+- 现有信息不足或连续试错未解决时，停止盲目修改，优先核对本地配置、迁移历史、类型定义和官方一手文档，先明确根因再实施修复。

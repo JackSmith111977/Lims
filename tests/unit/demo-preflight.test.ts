@@ -5,7 +5,7 @@ import path from "node:path";
 import { resetEnv } from "@next/env";
 import { describe, expect, it, vi } from "vitest";
 
-import { runPreflight, validateDemoEnvironment, validateRuntimeSupabaseKeys } from "../../scripts/integration/demo-preflight.mjs";
+import { runPreflight, validateDemoEnvironment, validateRuntimeSupabaseKeys } from "../../scripts/demo/demo-preflight.mjs";
 
 const approvedConfig = {
   scenarioId: "DEMO-LIMS-001",
@@ -14,7 +14,7 @@ const approvedConfig = {
   projectRef: "abcdefghijklmnopqrst",
   baseUrl: "https://demo.example.invalid",
   prefix: "DEMO_",
-  forbiddenProjectRefs: ["fofjsknqdrmgyxtxwxwo"],
+  forbiddenProjectRefs: ["forbiddenprojectref1"],
   accounts: [
     { roleCode: "SYSTEM_ADMIN", email: "<demo-admin@example.invalid>" },
     { roleCode: "RESEARCHER", email: "<demo-operator@example.invalid>" },
@@ -49,7 +49,7 @@ describe("demo environment preflight", () => {
   });
 
   it("rejects the repository's production project even if someone marks it approved", () => {
-    expect(validateDemoEnvironment({ ...approvedConfig, projectRef: "fofjsknqdrmgyxtxwxwo" }).errors)
+    expect(validateDemoEnvironment({ ...approvedConfig, projectRef: "forbiddenprojectref1" }).errors)
       .toContain("projectRef is explicitly forbidden for demo data");
   });
 
@@ -78,7 +78,7 @@ describe("demo environment preflight", () => {
   it("rejects a legacy server key from a different Supabase project", () => {
     const result = validateDemoEnvironment(approvedConfig, {
       NEXT_PUBLIC_SUPABASE_URL: "https://abcdefghijklmnopqrst.supabase.co",
-      SUPABASE_SERVICE_ROLE_KEY: fakeLegacySupabaseKey({ ref: "fofjsknqdrmgyxtxwxwo", role: "service_role" }),
+      SUPABASE_SERVICE_ROLE_KEY: fakeLegacySupabaseKey({ ref: "forbiddenprojectref1", role: "service_role" }),
     });
     expect(result.errors).toContain("server-only Supabase key does not match the approved project ref");
   });
@@ -108,7 +108,7 @@ describe("demo environment preflight", () => {
   it("rejects a legacy public key from a different Supabase project", () => {
     const result = validateDemoEnvironment(approvedConfig, {
       NEXT_PUBLIC_SUPABASE_URL: "https://abcdefghijklmnopqrst.supabase.co",
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: fakeLegacySupabaseKey({ ref: "fofjsknqdrmgyxtxwxwo", role: "anon" }),
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: fakeLegacySupabaseKey({ ref: "forbiddenprojectref1", role: "anon" }),
     });
     expect(result.errors).toContain("public Supabase key does not match the approved project ref");
   });

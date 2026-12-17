@@ -1,0 +1,404 @@
+<mxGraphModel adaptiveColors="auto" dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2060" pageHeight="1420">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <mxCell id="g-auth" value="认证、RBAC 权限与组织人员域（12 张核心表）" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=10;fontSize=14;fontStyle=1;fillColor=#f5f3ff;strokeColor=#c4b5fd;fontColor=#5b21b6;" vertex="1" parent="1">
+      <mxGeometry x="30" y="20" width="970" height="370" as="geometry"/>
+    </mxCell>
+    <mxCell id="g-proj" value="科研项目、样品流转与实验方法域（5 张核心表）" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=10;fontSize=14;fontStyle=1;fillColor=#eff6ff;strokeColor=#93c5fd;fontColor=#1e3a8a;" vertex="1" parent="1">
+      <mxGeometry x="1040" y="20" width="990" height="370" as="geometry"/>
+    </mxCell>
+    <mxCell id="g-task" value="实验任务调度、多源数据采集与血缘处理域（10 张核心表）" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=10;fontSize=14;fontStyle=1;fillColor=#ecfeff;strokeColor=#67e8f9;fontColor=#155e75;" vertex="1" parent="1">
+      <mxGeometry x="30" y="430" width="1340" height="490" as="geometry"/>
+    </mxCell>
+    <mxCell id="g-rev" value="结果审核与不可变报告签名域（4 张核心表）" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=10;fontSize=14;fontStyle=1;fillColor=#fff7ed;strokeColor=#fdba74;fontColor=#9a3412;" vertex="1" parent="1">
+      <mxGeometry x="1405" y="430" width="625" height="490" as="geometry"/>
+    </mxCell>
+    <mxCell id="g-res" value="仪器设备、试剂库存与环境监控域（6 张核心表）" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=10;fontSize=14;fontStyle=1;fillColor=#f0fdf4;strokeColor=#86efac;fontColor=#14532d;" vertex="1" parent="1">
+      <mxGeometry x="30" y="960" width="1030" height="425" as="geometry"/>
+    </mxCell>
+    <mxCell id="g-gov" value="基础设置字典与公共治理域（5 张核心表 &amp; 图例）" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=10;fontSize=14;fontStyle=1;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#334155;" vertex="1" parent="1">
+      <mxGeometry x="1090" y="960" width="940" height="425" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="t-sys_role" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #ddd6fe;padding-bottom:3px;margin-bottom:4px;color:#5b21b6;&quot;&gt;sys_role &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;角色&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id (BIGINT)&lt;br/&gt;&lt;b&gt;UK&lt;/b&gt; code · name · status&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#7c3aed;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="52" y="66" width="195" height="78" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-sys_role_permission" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #ddd6fe;padding-bottom:3px;margin-bottom:4px;color:#5b21b6;&quot;&gt;sys_role_permission&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK,FK&lt;/b&gt; role_id&lt;br/&gt;&lt;b&gt;PK,FK&lt;/b&gt; permission_id&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#8b5cf6;strokeWidth=1.2;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="52" y="172" width="195" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-sys_permission" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #ddd6fe;padding-bottom:3px;margin-bottom:4px;color:#5b21b6;&quot;&gt;sys_permission &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;权限&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id (BIGINT)&lt;br/&gt;&lt;b&gt;UK&lt;/b&gt; code&lt;br/&gt;resource · action&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#7c3aed;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="52" y="272" width="195" height="86" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="t-sys_user_role" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #ddd6fe;padding-bottom:3px;margin-bottom:4px;color:#5b21b6;&quot;&gt;sys_user_role&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK,FK&lt;/b&gt; user_id (UUID)&lt;br/&gt;&lt;b&gt;PK,FK&lt;/b&gt; role_id (BIGINT)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#8b5cf6;strokeWidth=1.2;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="282" y="66" width="215" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-sys_user" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #ddd6fe;padding-bottom:3px;margin-bottom:4px;color:#5b21b6;&quot;&gt;sys_user &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;系统用户&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK,FK&lt;/b&gt; id (UUID → auth.users)&lt;br/&gt;&lt;b&gt;UK&lt;/b&gt; username · real_name&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; department_id · position_id&lt;br/&gt;status · availability_status&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#7c3aed;strokeWidth=1.8;" vertex="1" parent="1">
+      <mxGeometry x="282" y="164" width="215" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-sys_position" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #ddd6fe;padding-bottom:3px;margin-bottom:4px;color:#5b21b6;&quot;&gt;sys_position &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;岗位&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;UK&lt;/b&gt; code&lt;br/&gt;name · status&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#7c3aed;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="282" y="298" width="215" height="72" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="t-sys_user_skill" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #ddd6fe;padding-bottom:3px;margin-bottom:4px;color:#5b21b6;&quot;&gt;sys_user_skill &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;技能&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; user_id&lt;br/&gt;&lt;b&gt;UK&lt;/b&gt; (user_id, skill_name)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#7c3aed;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="532" y="66" width="205" height="82" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-sys_user_qualification" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #ddd6fe;padding-bottom:3px;margin-bottom:4px;color:#5b21b6;&quot;&gt;sys_user_qualification &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;资质&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; user_id&lt;br/&gt;certificate_no · status · expires_at&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#7c3aed;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="532" y="172" width="205" height="82" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-sys_user_training" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #ddd6fe;padding-bottom:3px;margin-bottom:4px;color:#5b21b6;&quot;&gt;sys_user_training &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;培训&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; user_id&lt;br/&gt;training_name · completed_at&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#7c3aed;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="532" y="278" width="205" height="82" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="t-lab_laboratory" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #ddd6fe;padding-bottom:3px;margin-bottom:4px;color:#5b21b6;&quot;&gt;lab_laboratory &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;实验室&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;UK&lt;/b&gt; code&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; manager_id · status&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#7c3aed;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="772" y="66" width="205" height="82" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-lab_department" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #ddd6fe;padding-bottom:3px;margin-bottom:4px;color:#5b21b6;&quot;&gt;lab_department &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;部门&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; laboratory_id&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; parent_id (自引用) · &lt;b&gt;UK&lt;/b&gt; code&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#7c3aed;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="772" y="172" width="205" height="86" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-lab_group" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #ddd6fe;padding-bottom:3px;margin-bottom:4px;color:#5b21b6;&quot;&gt;lab_group &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;实验组&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; laboratory_id&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; leader_id · &lt;b&gt;UK&lt;/b&gt; code&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#7c3aed;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="772" y="282" width="205" height="82" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="t-research_project" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #bfdbfe;padding-bottom:3px;margin-bottom:4px;color:#1e3a8a;&quot;&gt;research_project &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;科研项目&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id (BIGINT) · &lt;b&gt;UK&lt;/b&gt; project_code&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; owner_id → sys_user.id&lt;br/&gt;name · status (DRAFT/ACTIVE/ARCHIVED)&lt;br/&gt;start_date · end_date&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=1.8;" vertex="1" parent="1">
+      <mxGeometry x="1068" y="70" width="240" height="106" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-sample" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #bfdbfe;padding-bottom:3px;margin-bottom:4px;color:#1e3a8a;&quot;&gt;sample &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;样品主档&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id (BIGINT) · &lt;b&gt;UK&lt;/b&gt; sample_code&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; project_id → research_project.id&lt;br/&gt;quantity DECIMAL(18,6) · unit&lt;br/&gt;status (REGISTERED…DISPOSED)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=1.8;" vertex="1" parent="1">
+      <mxGeometry x="1368" y="70" width="265" height="122" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-sample_flow" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #bfdbfe;padding-bottom:3px;margin-bottom:4px;color:#1e3a8a;&quot;&gt;sample_flow &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;样品流转（只追加）&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; sample_id → sample.id&lt;br/&gt;node (COLLECT…DISPOSE) · location&lt;br/&gt;from_status → to_status&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; operator_id · handover_to → sys_user&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="1698" y="70" width="305" height="122" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-experiment_method" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #bfdbfe;padding-bottom:3px;margin-bottom:4px;color:#1e3a8a;&quot;&gt;experiment_method &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;实验方法&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id (BIGINT)&lt;br/&gt;&lt;b&gt;UK&lt;/b&gt; (method_code, version)&lt;br/&gt;scope · detection_limit · status&lt;br/&gt;document_id · effective_at / expired_at&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=1.8;" vertex="1" parent="1">
+      <mxGeometry x="1068" y="235" width="275" height="116" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-experiment_method_history" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #bfdbfe;padding-bottom:3px;margin-bottom:4px;color:#1e3a8a;&quot;&gt;experiment_method_history &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;方法历史&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; method_id&lt;br/&gt;change_type (CREATE_VERSION/UPDATE)&lt;br/&gt;from_version/status → to_version/status&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; operator_id · occurred_at (触发器写入)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="1408" y="235" width="295" height="116" as="geometry"/>
+    </mxCell>
+    <mxCell id="note-method" value="模型约定：&#xa;样品不直接冗余绑定方法（无 sample_method 表），统一经由 task_sample → experiment_task.method_id 追溯对应实验方法版本。" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fontSize=11;fillColor=#dbeafe;strokeColor=#93c5fd;fontColor=#1e3a8a;" vertex="1" parent="1">
+      <mxGeometry x="1745" y="242" width="255" height="102" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="t-task_assignee" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #a5f3fc;padding-bottom:3px;margin-bottom:4px;color:#155e75;&quot;&gt;task_assignee &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;人员分配&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; task_id · &lt;b&gt;FK&lt;/b&gt; user_id&lt;br/&gt;assigned_by · assigned_at · unassigned_at&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#0891b2;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="52" y="476" width="240" height="86" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-task_group_assignee" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #a5f3fc;padding-bottom:3px;margin-bottom:4px;color:#155e75;&quot;&gt;task_group_assignee &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;实验组&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; task_id · &lt;b&gt;FK&lt;/b&gt; group_id&lt;br/&gt;assigned_by · unassigned_at&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#0891b2;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="52" y="582" width="240" height="86" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-task_resource" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #a5f3fc;padding-bottom:3px;margin-bottom:4px;color:#155e75;&quot;&gt;task_resource &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;任务资源&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; task_id&lt;br/&gt;resource_type · resource_id · quantity&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#0891b2;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="52" y="688" width="240" height="86" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-task_status_history" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #a5f3fc;padding-bottom:3px;margin-bottom:4px;color:#155e75;&quot;&gt;task_status_history &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;状态历史&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; task_id&lt;br/&gt;from_status → to_status&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; operator_id · occurred_at&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#0891b2;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="52" y="794" width="240" height="96" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="t-task_sample" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #a5f3fc;padding-bottom:3px;margin-bottom:4px;color:#155e75;&quot;&gt;task_sample &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;任务-样品 M:N&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK,FK&lt;/b&gt; task_id · &lt;b&gt;PK,FK&lt;/b&gt; sample_id&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#0891b2;strokeWidth=1.2;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="370" y="476" width="265" height="68" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-experiment_task" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #a5f3fc;padding-bottom:3px;margin-bottom:4px;color:#155e75;&quot;&gt;experiment_task &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;实验任务核心&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id (BIGINT) · &lt;b&gt;UK&lt;/b&gt; task_code&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; project_id → research_project.id&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; method_id → experiment_method.id&lt;br/&gt;priority (LOW/NORMAL/HIGH)&lt;br/&gt;status (DRAFT…APPROVED/ARCHIVED)&lt;br/&gt;planned_start · planned_end&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#0e7490;strokeWidth=2.2;" vertex="1" parent="1">
+      <mxGeometry x="370" y="590" width="265" height="144" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="t-experiment_data" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #a5f3fc;padding-bottom:3px;margin-bottom:4px;color:#155e75;&quot;&gt;experiment_data &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;实验数据(不可变)&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id (BIGINT) · &lt;b&gt;FK&lt;/b&gt; task_id&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; sample_id · &lt;b&gt;FK&lt;/b&gt; instrument_id&lt;br/&gt;data_type (RAW / PROCESSED / RESULT)&lt;br/&gt;raw_value / processed_value DECIMAL(20,8)&lt;br/&gt;source_type · &lt;b&gt;FK&lt;/b&gt; recorded_by · collected_at&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#0891b2;strokeWidth=1.8;" vertex="1" parent="1">
+      <mxGeometry x="715" y="476" width="285" height="144" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-experiment_data_lineage" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #a5f3fc;padding-bottom:3px;margin-bottom:4px;color:#155e75;&quot;&gt;experiment_data_lineage &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;数据血缘&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; run_id&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; source_data_id → experiment_data.id&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; output_data_id → experiment_data.id&lt;br/&gt;relation_type (只追加不可删改)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#0891b2;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="715" y="746" width="285" height="124" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="t-experiment_processing_rule" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #a5f3fc;padding-bottom:3px;margin-bottom:4px;color:#155e75;&quot;&gt;experiment_processing_rule &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;规则&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;UK&lt;/b&gt; (rule_code, version)&lt;br/&gt;rule_type (ROUND/THRESHOLD)&lt;br/&gt;config (JSONB) · status · &lt;b&gt;FK&lt;/b&gt; created_by&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#0891b2;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="1060" y="476" width="285" height="116" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-experiment_processing_run" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #a5f3fc;padding-bottom:3px;margin-bottom:4px;color:#155e75;&quot;&gt;experiment_processing_run &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;处理运行&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; task_id · &lt;b&gt;FK&lt;/b&gt; rule_id&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; output_data_id → experiment_data.id&lt;br/&gt;status (SUCCEEDED/FLAGGED/FAILED)&lt;br/&gt;decision · explanation · &lt;b&gt;FK&lt;/b&gt; executed_by&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#0891b2;strokeWidth=1.8;" vertex="1" parent="1">
+      <mxGeometry x="1060" y="650" width="285" height="136" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="t-result_review" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #fed7aa;padding-bottom:3px;margin-bottom:4px;color:#9a3412;&quot;&gt;result_review &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;结果审核（只追加）&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; task_id → experiment_task.id&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; reviewer_id → sys_user.id&lt;br/&gt;result (APPROVED/RETURNED/NEED_MORE)&lt;br/&gt;comment · reviewed_at&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#ea580c;strokeWidth=1.8;" vertex="1" parent="1">
+      <mxGeometry x="1430" y="485" width="265" height="126" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-experiment_report" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #fed7aa;padding-bottom:3px;margin-bottom:4px;color:#9a3412;&quot;&gt;experiment_report &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;实验报告&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;UK&lt;/b&gt; (report_code, version_no)&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; task_id → experiment_task.id&lt;br/&gt;status (DRAFT/REVIEW/PUBLISHED/ARCHIVED)&lt;br/&gt;report_payload (JSONB 快照) · storage_path&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; generated_by · published_at · archived_at&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#ea580c;strokeWidth=1.8;" vertex="1" parent="1">
+      <mxGeometry x="1430" y="660" width="265" height="146" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-experiment_report_history" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #fed7aa;padding-bottom:3px;margin-bottom:4px;color:#9a3412;&quot;&gt;experiment_report_history&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; report_id&lt;br/&gt;from_status → to_status&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; operator_id · occurred_at&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#ea580c;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="1740" y="590" width="265" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-experiment_report_signature" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #fed7aa;padding-bottom:3px;margin-bottom:4px;color:#9a3412;&quot;&gt;experiment_report_signature&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;UK,FK&lt;/b&gt; report_id (1:0..1)&lt;br/&gt;signature_type · signature_hash (SHA-256)&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; signed_by · signed_at&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#ea580c;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="1740" y="745" width="265" height="122" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="t-instrument" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #bbf7d0;padding-bottom:3px;margin-bottom:4px;color:#14532d;&quot;&gt;instrument &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;仪器设备&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;UK&lt;/b&gt; instrument_code&lt;br/&gt;name · type · model · location&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; owner_id → sys_user.id&lt;br/&gt;status · next_calibration_at&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=1.8;" vertex="1" parent="1">
+      <mxGeometry x="55" y="1012" width="290" height="130" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-instrument_maintenance" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #bbf7d0;padding-bottom:3px;margin-bottom:4px;color:#14532d;&quot;&gt;instrument_maintenance &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;校准维护&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; instrument_id&lt;br/&gt;maintenance_type (CALIBRATION/REPAIR…)&lt;br/&gt;occurred_on · cycle_days · next_due_on&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; operator_id · &lt;b&gt;FK&lt;/b&gt; attachment_id&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="55" y="1212" width="290" height="134" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="t-inventory_item" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #bbf7d0;padding-bottom:3px;margin-bottom:4px;color:#14532d;&quot;&gt;inventory_item &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;试剂耗材主档&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;UK&lt;/b&gt; item_code · batch_no&lt;br/&gt;type · name · quantity (仅事务更新)&lt;br/&gt;expiry_date · low_stock_threshold&lt;br/&gt;storage_condition · status&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=1.8;" vertex="1" parent="1">
+      <mxGeometry x="395" y="1012" width="295" height="130" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-inventory_transaction" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #bbf7d0;padding-bottom:3px;margin-bottom:4px;color:#14532d;&quot;&gt;inventory_transaction &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;库存流水&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; item_id → inventory_item.id&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; task_id → experiment_task.id (仅 OUTBOUND)&lt;br/&gt;transaction_type (INBOUND/OUTBOUND/RETURN/SCRAP)&lt;br/&gt;quantity · &lt;b&gt;FK&lt;/b&gt; operator_id · occurred_at&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="395" y="1212" width="295" height="134" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="t-environment_threshold" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #bbf7d0;padding-bottom:3px;margin-bottom:4px;color:#14532d;&quot;&gt;environment_threshold &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;环境阈值&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; laboratory_id → lab_laboratory&lt;br/&gt;&lt;b&gt;UK&lt;/b&gt; (laboratory_id, metric, unit)&lt;br/&gt;threshold_min · threshold_max · status&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="740" y="1012" width="295" height="124" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-environment_record" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #bbf7d0;padding-bottom:3px;margin-bottom:4px;color:#14532d;&quot;&gt;environment_record &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;环境监测&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;FK&lt;/b&gt; laboratory_id → lab_laboratory&lt;br/&gt;metric · value · unit · threshold_min/max(快照)&lt;br/&gt;status (NORMAL / EXCEEDED)&lt;br/&gt;source_type · &lt;b&gt;FK&lt;/b&gt; recorded_by · collected_at&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="740" y="1212" width="295" height="134" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="t-sys_category" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #e2e8f0;padding-bottom:3px;margin-bottom:4px;color:#334155;&quot;&gt;sys_category &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;统一分类&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;UK&lt;/b&gt; (category_type, code)&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; parent_id (同类型树形父节点)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#64748b;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="1118" y="1012" width="275" height="96" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-sys_unit" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #e2e8f0;padding-bottom:3px;margin-bottom:4px;color:#334155;&quot;&gt;sys_unit &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;计量单位&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;UK&lt;/b&gt; code&lt;br/&gt;name · symbol · dimension · status&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#64748b;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="1118" y="1132" width="275" height="88" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-sys_parameter" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #e2e8f0;padding-bottom:3px;margin-bottom:4px;color:#334155;&quot;&gt;sys_parameter &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;参数与报告模板&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id · &lt;b&gt;UK&lt;/b&gt; code&lt;br/&gt;value_type (STRING/NUMBER/BOOL/JSON)&lt;br/&gt;value_json (JSONB) · status&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#64748b;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="1118" y="1244" width="275" height="110" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="t-attachment" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #e2e8f0;padding-bottom:3px;margin-bottom:4px;color:#334155;&quot;&gt;attachment &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;通用附件&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id (BIGINT)&lt;br/&gt;object_type + object_id (多态关联业务表)&lt;br/&gt;file_name · storage_path · file_size&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; uploaded_by · uploaded_at&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1.6;" vertex="1" parent="1">
+      <mxGeometry x="1432" y="1012" width="285" height="130" as="geometry"/>
+    </mxCell>
+    <mxCell id="t-audit_log" value="&lt;div style=&quot;font-weight:700;font-size:12px;border-bottom:1px solid #e2e8f0;padding-bottom:3px;margin-bottom:4px;color:#334155;&quot;&gt;audit_log &lt;span style=&quot;font-weight:400;color:#64748b;&quot;&gt;审计日志（只追加）&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.4;color:#334155;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id (BIGINT) · &lt;b&gt;FK&lt;/b&gt; operator_id&lt;br/&gt;object_type + object_id · action&lt;br/&gt;before_json (JSONB) · after_json (JSONB)&lt;br/&gt;ip_address · occurred_at (禁更新/删除)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=7;spacingTop=5;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1.6;" vertex="1" parent="1">
+      <mxGeometry x="1432" y="1208" width="285" height="146" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="legend-box" value="&lt;div style=&quot;font-weight:700;font-size:12.5px;border-bottom:1px solid #cbd5e1;padding-bottom:5px;margin-bottom:7px;color:#1e293b;&quot;&gt;图例与数据安全约定&lt;/div&gt;&lt;div style=&quot;font-size:11px;line-height:1.55;color:#334155;&quot;&gt;&lt;b&gt;● 实线箭头&lt;/b&gt;：主外键直接关联（标明 1:N / 1:0..1）&lt;br/&gt;&lt;b&gt;● 虚线框 / 虚线&lt;/b&gt;：多对多桥接表或跨模块引用&lt;br/&gt;&lt;b&gt;● PK / UK / FK&lt;/b&gt;：主键 / 唯一索引 / 外键约束&lt;br/&gt;&lt;b&gt;● 通用操作人外键&lt;/b&gt;：各表 operator_id / recorded_by / executed_by 均关联 sys_user.id，为避免长距离交叉连线，仅在卡片内标注 FK&lt;br/&gt;&lt;b&gt;● 多态治理表&lt;/b&gt;：attachment 与 audit_log 通过 (object_type, object_id) 覆盖所有关键业务表&lt;br/&gt;&lt;b&gt;● 安全基线&lt;/b&gt;：全库 42 张业务表均启用 PostgreSQL RLS 行级权限隔离&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;spacingTop=8;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.2;" vertex="1" parent="1">
+      <mxGeometry x="1750" y="1012" width="255" height="342" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e-role-rp" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=1.5;fontSize=10;fontColor=#5b21b6;" edge="1" parent="1" source="t-sys_role" target="t-sys_role_permission">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-perm-rp" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=1.5;fontSize=10;fontColor=#5b21b6;" edge="1" parent="1" source="t-sys_permission" target="t-sys_role_permission">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-role-ur" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=1.5;fontSize=10;fontColor=#5b21b6;" edge="1" parent="1" source="t-sys_role" target="t-sys_user_role">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-user-ur" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=1.5;fontSize=10;fontColor=#5b21b6;" edge="1" parent="1" source="t-sys_user" target="t-sys_user_role">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-pos-user" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=1.5;fontSize=10;fontColor=#5b21b6;" edge="1" parent="1" source="t-sys_position" target="t-sys_user">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-user-skill" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=1.4;fontSize=10;fontColor=#5b21b6;exitX=1;exitY=0.25;entryX=0;entryY=0.5;" edge="1" parent="1" source="t-sys_user" target="t-sys_user_skill">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-user-qual" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=1.4;fontSize=10;fontColor=#5b21b6;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="t-sys_user" target="t-sys_user_qualification">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-user-train" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=1.4;fontSize=10;fontColor=#5b21b6;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" edge="1" parent="1" source="t-sys_user" target="t-sys_user_training">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-lab-dept" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=1.5;fontSize=10;fontColor=#5b21b6;" edge="1" parent="1" source="t-lab_laboratory" target="t-lab_department">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-lab-group" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=1.5;fontSize=10;fontColor=#5b21b6;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="t-lab_laboratory" target="t-lab_group">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="990" y="107"/>
+          <mxPoint x="990" y="323"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-dept-user" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7c3aed;strokeWidth=1.3;dashed=1;fontSize=10;fontColor=#5b21b6;labelBackgroundColor=#ffffff;exitX=0;exitY=0.85;entryX=0.75;entryY=1;" edge="1" parent="1" source="t-lab_department" target="t-sys_user">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="754" y="245"/>
+          <mxPoint x="754" y="376"/>
+          <mxPoint x="515" y="376"/>
+          <mxPoint x="515" y="286"/>
+          <mxPoint x="443" y="286"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="e-user-proj" value="owner_id (1:N)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2563eb;strokeWidth=1.4;dashed=1;fontSize=10;fontColor=#1e3a8a;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="t-sys_user" target="t-research_project">
+      <mxGeometry x="0.1" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="390" y="152"/>
+          <mxPoint x="515" y="152"/>
+          <mxPoint x="515" y="54"/>
+          <mxPoint x="1188" y="54"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="e-proj-sample" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2563eb;strokeWidth=1.8;fontSize=10;fontColor=#1e3a8a;" edge="1" parent="1" source="t-research_project" target="t-sample">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-sample-flow" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2563eb;strokeWidth=1.8;fontSize=10;fontColor=#1e3a8a;" edge="1" parent="1" source="t-sample" target="t-sample_flow">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-method-hist" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2563eb;strokeWidth=1.6;fontSize=10;fontColor=#1e3a8a;" edge="1" parent="1" source="t-experiment_method" target="t-experiment_method_history">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e-proj-task" value="1:N (project_id)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0891b2;strokeWidth=1.8;fontSize=10;fontColor=#155e75;labelBackgroundColor=#ffffff;exitX=0;exitY=0.75;entryX=0;entryY=0.25;" edge="1" parent="1" source="t-research_project" target="t-experiment_task">
+      <mxGeometry x="-0.45" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1020" y="150"/>
+          <mxPoint x="1020" y="406"/>
+          <mxPoint x="334" y="406"/>
+          <mxPoint x="334" y="626"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-method-task" value="1:N (method_id)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0891b2;strokeWidth=1.8;fontSize=10;fontColor=#155e75;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;entryX=1;entryY=0.75;" edge="1" parent="1" source="t-experiment_method" target="t-experiment_task">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1137" y="418"/>
+          <mxPoint x="660" y="418"/>
+          <mxPoint x="660" y="698"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-sample-ts" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0891b2;strokeWidth=1.6;fontSize=10;fontColor=#155e75;labelBackgroundColor=#ffffff;exitX=0.9;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="t-sample" target="t-task_sample">
+      <mxGeometry x="-0.65" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1606" y="212"/>
+          <mxPoint x="1724" y="212"/>
+          <mxPoint x="1724" y="395"/>
+          <mxPoint x="502" y="395"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="e-task-ts" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0891b2;strokeWidth=1.6;fontSize=10;fontColor=#155e75;" edge="1" parent="1" source="t-experiment_task" target="t-task_sample">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-task-assign" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0891b2;strokeWidth=1.4;fontSize=10;fontColor=#155e75;exitX=0;exitY=0.12;entryX=1;entryY=0.5;" edge="1" parent="1" source="t-experiment_task" target="t-task_assignee">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="320" y="607"/>
+          <mxPoint x="320" y="519"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-task-gassign" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0891b2;strokeWidth=1.4;fontSize=10;fontColor=#155e75;exitX=0;exitY=0.45;entryX=1;entryY=0.5;" edge="1" parent="1" source="t-experiment_task" target="t-task_group_assignee">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="310" y="655"/>
+          <mxPoint x="310" y="625"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-task-res" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0891b2;strokeWidth=1.4;fontSize=10;fontColor=#155e75;exitX=0;exitY=0.7;entryX=1;entryY=0.5;" edge="1" parent="1" source="t-experiment_task" target="t-task_resource">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="320" y="691"/>
+          <mxPoint x="320" y="731"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-task-hist" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0891b2;strokeWidth=1.4;fontSize=10;fontColor=#155e75;exitX=0.15;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="t-experiment_task" target="t-task_status_history">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="410" y="842"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="e-task-data" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0891b2;strokeWidth=1.8;fontSize=10;fontColor=#155e75;exitX=1;exitY=0.2;entryX=0;entryY=0.5;" edge="1" parent="1" source="t-experiment_task" target="t-experiment_data">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="675" y="619"/>
+          <mxPoint x="675" y="548"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-task-run" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0891b2;strokeWidth=1.6;fontSize=10;fontColor=#155e75;exitX=0.75;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="t-experiment_task" target="t-experiment_processing_run">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="569" y="718"/>
+          <mxPoint x="569" y="758"/>
+          <mxPoint x="680" y="758"/>
+          <mxPoint x="680" y="718"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-rule-run" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0891b2;strokeWidth=1.6;fontSize=10;fontColor=#155e75;" edge="1" parent="1" source="t-experiment_processing_rule" target="t-experiment_processing_run">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-run-data" value="output_data_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0891b2;strokeWidth=1.5;dashed=1;fontSize=10;fontColor=#155e75;labelBackgroundColor=#ffffff;exitX=0;exitY=0.18;entryX=1;entryY=0.75;" edge="1" parent="1" source="t-experiment_processing_run" target="t-experiment_data">
+      <mxGeometry x="0.3" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1026" y="674"/>
+          <mxPoint x="1026" y="584"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-run-lineage" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0891b2;strokeWidth=1.6;fontSize=10;fontColor=#155e75;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="t-experiment_processing_run" target="t-experiment_data_lineage">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1202" y="808"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-data-lineage" value="source / output (1:N)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0891b2;strokeWidth=1.6;fontSize=10;fontColor=#155e75;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="t-experiment_data" target="t-experiment_data_lineage">
+      <mxGeometry x="0.25" relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e-task-rev" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#ea580c;strokeWidth=1.8;fontSize=10;fontColor=#9a3412;labelBackgroundColor=#ffffff;exitX=1;exitY=0.33;entryX=0;entryY=0.5;" edge="1" parent="1" source="t-experiment_task" target="t-result_review">
+      <mxGeometry x="0.65" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1386" y="638"/>
+          <mxPoint x="1386" y="548"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-task-rep" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#ea580c;strokeWidth=1.8;fontSize=10;fontColor=#9a3412;labelBackgroundColor=#ffffff;exitX=1;exitY=0.33;entryX=0;entryY=0.5;" edge="1" parent="1" source="t-experiment_task" target="t-experiment_report">
+      <mxGeometry x="0.65" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1386" y="638"/>
+          <mxPoint x="1386" y="733"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-rep-hist" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#ea580c;strokeWidth=1.6;fontSize=10;fontColor=#9a3412;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" edge="1" parent="1" source="t-experiment_report" target="t-experiment_report_history">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1715" y="704"/>
+          <mxPoint x="1715" y="646"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-rep-sig" value="1:0..1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#ea580c;strokeWidth=1.6;fontSize=10;fontColor=#9a3412;exitX=1;exitY=0.72;entryX=0;entryY=0.5;" edge="1" parent="1" source="t-experiment_report" target="t-experiment_report_signature">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1715" y="765"/>
+          <mxPoint x="1715" y="806"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="e-inst-maint" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16a34a;strokeWidth=1.6;fontSize=10;fontColor=#14532d;" edge="1" parent="1" source="t-instrument" target="t-instrument_maintenance">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-inv-tx" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16a34a;strokeWidth=1.6;fontSize=10;fontColor=#14532d;" edge="1" parent="1" source="t-inventory_item" target="t-inventory_transaction">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-inst-data" value="instrument_id (1:N)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16a34a;strokeWidth=1.4;dashed=1;fontSize=10;fontColor=#14532d;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0;entryY=0.25;" edge="1" parent="1" source="t-instrument" target="t-experiment_data">
+      <mxGeometry x="-0.4" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="200" y="946"/>
+          <mxPoint x="690" y="946"/>
+          <mxPoint x="690" y="512"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-task-invtx" value="OUTBOUND 关联 (0..N)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16a34a;strokeWidth=1.4;dashed=1;fontSize=10;fontColor=#14532d;labelBackgroundColor=#ffffff;exitX=0.45;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="t-experiment_task" target="t-inventory_transaction">
+      <mxGeometry x="-0.3" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="489" y="930"/>
+          <mxPoint x="370" y="930"/>
+          <mxPoint x="370" y="1279"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

@@ -2,10 +2,18 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 来源 | `design.md` ER 图、`spec.md` 数据模型要求 |
+| 来源 | [docs/requirements.md](requirements.md) 数据模型要求、数据库迁移脚本 |
 | 数据库 | Supabase PostgreSQL |
 | 状态 | Approved（MVP 已实现范围） |
-| 更新时间 | 2026-07-19 |
+| 更新时间 | 2026-12-17 |
+
+## 核心实体关系图（ER 图）
+
+> 覆盖全库 42 张业务表的分域实体关系、核心主外键（PK / UK / FK）与跨模块关联约束。
+
+![LIMS 核心数据库 ER 图](diagrams/data-model-er.png)
+
+> 可编辑源文件：[data-model-er.drawio](diagrams/data-model-er.drawio)
 
 ## 1. 统一约定
 

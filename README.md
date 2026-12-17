@@ -145,7 +145,7 @@ npm.cmd run test:e2e   # Playwright E2E 测试
 | **项目、样品与实验任务** | `✅ 已落地` | 科研项目、样品唯一编号与流转节点、方法多版本、任务分配与状态流转 |
 | **实验数据、审核与报告追溯** | `✅ 已落地` | 数据录入与 CSV/XLSX 导入、规则处理、退回重做审核、模板/SHA-256 签名/归档与全链路追溯 |
 | **仪器、耗材、环境与看板** | `✅ 已落地` | 设备台账与模拟采集、校准提醒、出入库流水与低库存预警、环境阈值告警、按权限过滤看板 |
-| **毕业设计深化专题** | `🚧 规划中` | 见 [`参考能力差距分析`](docs/references/LIMS-capability-gap-analysis.md) 与 [`专题模块目录`](docs/modules/README.md) |
+| **毕业设计深化专题** | `🚧 规划中` | 见 [`未来开发计划（roadmap.md）`](docs/roadmap.md)、[`参考能力差距分析`](docs/references/LIMS-capability-gap-analysis.md) 与 [`专题模块目录`](docs/modules/README.md) |
 
 ---
 
@@ -157,6 +157,7 @@ npm.cmd run test:e2e   # Playwright E2E 测试
   - [全局数据模型（data-model.md）](docs/data-model.md)
   - [REST API 契约（api-contract.md）](docs/api-contract.md) 与 [OpenAPI 3.2 规范（openapi.yaml）](docs/openapi.yaml)
 - **工程与专题规范**：
+  - [未来开发计划与待开发清单（roadmap.md）](docs/roadmap.md)
   - [工程管理与开发规范（engineering-rules.md）](docs/engineering-rules.md)
   - [专题模块目录（docs/modules/）](docs/modules/README.md)
   - [界面截图目录（docs/assets/screenshots/）](docs/assets/screenshots/README.md)
